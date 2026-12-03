@@ -13,9 +13,11 @@ Run it:
 
 ``--output`` defaults to ``$MAKEFUN_OUTPUT_DIR`` and then to
 ``/output``. ``--check`` validates the line against the competition's
-gate (1-120 characters, one line, not only whitespace) and exits
-without writing anything. The file is written with no trailing
-newline, so it holds exactly the one line and nothing else.
+gate (1-120 characters, one line, not only whitespace) and against the
+judge's tight-writing bar (exactly one sentence, setup folded into the
+punchline) and exits without writing anything. The file is written
+with no trailing newline, so it holds exactly the one line and
+nothing else.
 """
 
 import argparse
@@ -51,6 +53,10 @@ def check(line):
         problems.append("line must not be only whitespace")
     if line != line.strip():
         problems.append("line must not start or end with whitespace")
+    # The judge rewards tight one-sentence writing, so the entry must
+    # be exactly one sentence: a single sentence terminator.
+    if sum(line.count(mark) for mark in ".!?") != 1:
+        problems.append("line must be exactly one sentence")
     return problems
 
 
